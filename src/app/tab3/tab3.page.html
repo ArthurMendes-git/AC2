@@ -1,56 +1,76 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
+<ion-header>
+  <ion-toolbar>
     <ion-title>
-      Atores
+      Despesas Mensais
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content class="ion-padding">
 
-  <ion-list *ngIf="listaAtores">
+  <ion-item>
+    <ion-input
+      label="Moradia"
+      type="number"
+      [(ngModel)]="moradia">
+    </ion-input>
+  </ion-item>
 
-    <ion-item-sliding *ngFor="let ator of listaAtores">
+  <ion-item>
+    <ion-input
+      label="Alimentação"
+      type="number"
+      [(ngModel)]="alimentacao">
+    </ion-input>
+  </ion-item>
 
-      <ion-item lines="full" (click)="exibirAtor(ator)">
+  <ion-item>
+    <ion-input
+      label="Transporte"
+      type="number"
+      [(ngModel)]="transporte">
+    </ion-input>
+  </ion-item>
 
-        <ion-thumbnail slot="start">
-          <img *ngIf="ator.foto" src="{{ ator.foto }}" />
-          <ion-icon *ngIf="!ator.foto" name="person"></ion-icon>
-        </ion-thumbnail>
+  <ion-item>
+    <ion-input
+      label="Lazer"
+      type="number"
+      [(ngModel)]="lazer">
+    </ion-input>
+  </ion-item>
 
-        <ion-label class="ion-text-wrap">
-          <div>
-            <h2>{{ ator.nome }}</h2>
-            <p>{{ ator.nacionalidade }}</p>
+  <ion-item>
+    <ion-label>
 
-            <ion-badge color="medium" *ngFor="let filme of ator.filmes">
-              {{ filme }}
-            </ion-badge>
+      Renda:
+      R$ {{renda}}
 
-            <ion-icon
-              name="star"
-              [color]="ator.favorito === true ? 'warning' : 'light'">
-            </ion-icon>
-          </div>
-        </ion-label>
+    </ion-label>
+  </ion-item>
 
-        <ion-chip
-          [color]="ator.classificacao < 5 ? 'danger' : ((ator.classificacao < 7) ? 'warning' : 'success')"
-          outline>
-          <ion-label>{{ ator.classificacao }}</ion-label>
-        </ion-chip>
+  <ion-range
+    min="1000"
+    max="10000"
+    step="100"
+    [(ngModel)]="renda">
+  </ion-range>
 
-      </ion-item>
+  <ion-button
+    expand="block"
+    (click)="calcularDespesas()">
 
-      <ion-item-options side="start">
-        <ion-item-option color="primary" (click)="exibirAlertaFavorito(ator)">
-          <ion-icon slot="icon-only" name="star"></ion-icon>
-        </ion-item-option>
-      </ion-item-options>
+    Calcular
 
-    </ion-item-sliding>
+  </ion-button>
 
-  </ion-list>
+  <ion-item>
+    <ion-label>
+
+      Total:
+      R$ {{total.toFixed(2)}}
+
+    </ion-label>
+  </ion-item>
 
 </ion-content>
